@@ -6,6 +6,8 @@ import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from scipy import stats
 from statsmodels.stats.multitest import multipletests
 
@@ -275,3 +277,12 @@ def get_facets():
         "population": vals("population", "cell_count_types"),
         "timepoint": [int(t) for t in vals("time_from_treatment_start", "samples")],
     }
+
+DIST = ROOT / "dashboard" / "dist"
+if DIST.exists():
+    app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
+
+    @app.get("/{full_path:path}")
+    def spa(full_path: str):
+        """Any non-/api route returns index.html so client routing works."""
+        return FileResponse(DIST / "index.html")
