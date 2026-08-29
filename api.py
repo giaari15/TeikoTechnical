@@ -17,7 +17,7 @@ DB_PATH = ROOT / "cell_counts.db"
 app = FastAPI(title="Loblaw Bio cell-count API")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["http://localhost:5173", "https://teikotechnical.onrender.com/"],
     allow_methods=["GET"],
     allow_headers=["*"],
 )
