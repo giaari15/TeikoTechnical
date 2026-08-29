@@ -1,0 +1,5 @@
+{
+  "devDependencies": {
+    "@types/plotly.js-dist-min": "^2.3.4"
+  }
+}
